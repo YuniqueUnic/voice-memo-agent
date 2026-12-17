@@ -54,6 +54,8 @@ So a reply disappears from your phone 2 minutes after you play it, unless you ta
 
 ## Deploy on Railway
 
+Select **Fish Audio** (default) or **ElevenLabs** and enter its key in **Voice provider API key**. When switching providers, replace the key at the same time. The selected service receives the key for both speech and transcription.
+
 Pick this template on the **New project** page of the [Photon dashboard](https://app.beta.photon.codes) and choose **Railway**. Photon creates the project key, builds the `Dockerfile`, and asks you for the variables below. The service keeps its state on a 512 MB volume at `/data` and runs as a single replica: two copies on one project would answer every message twice.
 
 ## Run it yourself
@@ -79,11 +81,12 @@ It answers people only in direct conversations. It ignores group chats, other ag
 | `OPENROUTER_MODEL`            | `anthropic/claude-haiku-5.5`    | Any [OpenRouter model](https://openrouter.ai/models).                                                                                                                                               |
 | `OPENROUTER_REASONING_EFFORT` | `none`                          | Reasoning effort for models that think before they answer. `none` keeps replies quick; `default` leaves the model's own setting.                                                                    |
 | `SPEECH_PROVIDER`             | `fish`                          | `fish` for Fish Audio or `elevenlabs` for ElevenLabs.                                                                                                                                               |
-| `FISH_API_KEY`                | (required for Fish Audio)       | Fish Audio API key.                                                                                                                                                                                 |
+| `SPEECH_API_KEY`              | (required in Photon)            | Key for the selected voice provider. Takes precedence over its provider-specific key.                                                                                                               |
+| `FISH_API_KEY`                | (manual setup)                  | Fish Audio key when running Fish Audio without `SPEECH_API_KEY`.                                                                                                                                    |
 | `FISH_TTS_MODEL`              | `s3-pro`                        | `s3-pro`, or `s3-pro-free` on Fish Audio's free developer tier.                                                                                                                                     |
 | `FISH_VOICE_ID`               | Fish Audio's default voice      | A voice model ID from the [Fish Audio voice library](https://fish.audio/app/discovery/). Set one to keep the voice stable: Fish Audio does not name its default voice or promise it stays the same. |
 | `FISH_ASR_MODEL`              | `transcribe-2-pro`              | Fish Audio speech-to-text model.                                                                                                                                                                    |
-| `ELEVENLABS_API_KEY`          | (required for ElevenLabs)       | ElevenLabs API key with the Text to Speech and Speech to Text permissions.                                                                                                                          |
+| `ELEVENLABS_API_KEY`          | (manual setup)                  | ElevenLabs key when running ElevenLabs without `SPEECH_API_KEY`. Enable Text to Speech and Speech to Text.                                                                                          |
 | `ELEVENLABS_VOICE_ID`         | `JBFqnCBsd6RMkjVDRZzb` (George) | An ElevenLabs voice ID.                                                                                                                                                                             |
 | `ELEVENLABS_TTS_MODEL`        | `eleven_multilingual_v2`        | ElevenLabs text-to-speech model.                                                                                                                                                                    |
 | `ELEVENLABS_STT_MODEL`        | `scribe_v3`                     | ElevenLabs speech-to-text model.                                                                                                                                                                    |

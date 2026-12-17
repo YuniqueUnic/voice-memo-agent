@@ -4,7 +4,7 @@
   "compatibilityDate": "2026-10-13",
 
   "name": "voice-memo-agent",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "title": "Voice Memo Agent",
   "description": "An iMessage agent that answers every text or voice message with a spoken voice message. Replies come from an OpenRouter model and are spoken by Fish Audio or ElevenLabs.",
   "icon": "./icon.svg",
@@ -42,23 +42,17 @@
     "SPEECH_PROVIDER": {
       "type": "enum",
       "title": "Voice provider",
-      "description": "Speaks the replies and transcribes voice messages that arrive without a transcript.",
+      "description": "Choose the service that speaks and transcribes messages. Enter its key below. If you change providers, replace the key too.",
       "options": [{ "value": "fish", "label": "Fish Audio" }, { "value": "elevenlabs", "label": "ElevenLabs" }],
       "default": "fish"
     },
-    "FISH_API_KEY": {
+    "SPEECH_API_KEY": {
       "type": "secret",
-      "title": "Fish Audio API key",
-      "description": "Needed when the voice provider is Fish Audio. Fish Audio bills you for speech it generates and transcribes.",
-      "link": "https://fish.audio/app/api-keys/",
-      "required": false
-    },
-    "ELEVENLABS_API_KEY": {
-      "type": "secret",
-      "title": "ElevenLabs API key",
-      "description": "Needed when the voice provider is ElevenLabs. The key needs the Text to Speech and Speech to Text permissions.",
-      "link": "https://elevenlabs.io/app/settings/api-keys",
-      "required": false
+      "title": "Voice provider API key",
+      "description": "Use a Fish Audio key for Fish Audio (default) or an ElevenLabs key with Text to Speech and Speech to Text permissions for ElevenLabs.",
+      "link": "https://github.com/vincent-ycw/voice-memo-agent#what-you-need",
+      "required": true,
+      "pattern": "^\\S+$"
     },
     "FISH_VOICE_ID": {
       "title": "Fish Audio voice",

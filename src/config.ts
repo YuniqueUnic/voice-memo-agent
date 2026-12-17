@@ -126,15 +126,19 @@ export function loadConfig(env: Env = process.env): Config {
   const effort = value("OPENROUTER_REASONING_EFFORT") ?? DEFAULTS.reasoningEffort;
 
   const providerName = (value("SPEECH_PROVIDER") ?? DEFAULTS.speechProvider).toLowerCase();
+  // Photon asks for one voice key. Manual setups may use the provider's own variable.
+  const speechKey = value("SPEECH_API_KEY");
   let speech: Config["speech"];
   if (providerName === "elevenlabs") {
     speech = {
       provider: "elevenlabs",
       elevenLabs: {
-        apiKey: required(
-          "ELEVENLABS_API_KEY",
-          "an ElevenLabs API key with the text_to_speech and speech_to_text permissions",
-        ),
+        apiKey:
+          speechKey ??
+          required(
+            "ELEVENLABS_API_KEY",
+            "set SPEECH_API_KEY or ELEVENLABS_API_KEY with the text_to_speech and speech_to_text permissions",
+          ),
         voiceId: value("ELEVENLABS_VOICE_ID") ?? DEFAULTS.elevenLabsVoiceId,
         ttsModel: value("ELEVENLABS_TTS_MODEL") ?? DEFAULTS.elevenLabsTtsModel,
         sttModel: value("ELEVENLABS_STT_MODEL") ?? DEFAULTS.elevenLabsSttModel,
@@ -147,7 +151,9 @@ export function loadConfig(env: Env = process.env): Config {
     speech = {
       provider: "fish",
       fish: {
-        apiKey: required("FISH_API_KEY", "a Fish Audio API key (https://fish.audio/app/api-keys/)"),
+        apiKey:
+          speechKey ??
+          required("FISH_API_KEY", "set SPEECH_API_KEY or FISH_API_KEY (https://fish.audio/app/api-keys/)"),
         ttsModel: value("FISH_TTS_MODEL") ?? DEFAULTS.fishTtsModel,
         asrModel: value("FISH_ASR_MODEL") ?? DEFAULTS.fishAsrModel,
         voiceId: value("FISH_VOICE_ID"),
