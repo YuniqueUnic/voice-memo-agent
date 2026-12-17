@@ -4,7 +4,7 @@
   "compatibilityDate": "2026-10-13",
 
   "name": "voice-memo-agent",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "title": "Voice Memo Agent",
   "description": "An iMessage agent that answers every text or voice message with a spoken voice message. Replies come from an OpenRouter model and are spoken by Fish Audio or ElevenLabs.",
   "icon": "./icon.svg",

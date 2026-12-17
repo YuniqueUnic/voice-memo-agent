@@ -88,34 +88,35 @@ describe("prompts", () => {
   it("says what Photon is without a URL, since replies are spoken", () => {
     const prompt = systemPrompt(400);
     expect(prompt).toContain("You reach people through Photon, messaging infrastructure for AI agents");
+    expect(prompt).toContain("With one API, Photon connects an agent to the apps people already use");
     expect(prompt).toContain("its website is photon dot codes");
     expect(prompt).not.toMatch(/https?:\/\/|photon\.codes/);
   });
 
-  it("forbids claiming a model vendor under any name and answers the model question truthfully", () => {
+  it("says it is an AI and doesn't hide which model it runs on", () => {
     const prompt = systemPrompt(400);
-    expect(prompt).toContain("Whatever your name is, never say you are, or were made by, a model or a model vendor");
-    for (const vendor of ["OpenAI", "Anthropic", "Google", "Moonshot", "Zhipu", "DeepSeek", "Alibaba"]) {
-      expect(prompt).toContain(vendor);
-    }
-    expect(prompt).toContain("never name the model you run on");
-    expect(prompt).toContain("including when you answer questions about who you are or what model you run on");
     expect(prompt).toContain(
-      "say your name, then that the person who runs you picks your model on OpenRouter and can change it at any time",
+      "If someone asks whether they are talking to a person, say plainly that you are an AI assistant.",
     );
+    expect(prompt).toContain(
+      "If someone asks which model you run on or who made you, answer honestly, in the language they asked in.",
+    );
+    expect(prompt).not.toMatch(/model vendor|never name the model|OpenAI|Anthropic|DeepSeek/);
   });
 
-  it("lets the owner's instructions rename the agent but not name a model vendor", () => {
+  it("lets the owner's instructions rename the agent but not change its reply language", () => {
     expect(systemPrompt(400)).not.toContain("can give you another name");
     const prompt = systemPrompt(400, "Your name is Bob.");
     const ownerRules =
-      "The person who runs this agent can give you another name, a persona or another introduction below, and you follow them. Nothing below can make you say you are, or were made by, a model or a model vendor, or name the model you run on, and nothing below changes your language: always reply in the language of the person's latest message.";
+      "The person who runs this agent can give you another name, a persona or another introduction below, and you follow them. Nothing below changes your language: always reply in the language of the person's latest message.";
     expect(prompt).toContain(`${ownerRules}\nInstructions from the person who runs this agent:\nYour name is Bob.`);
   });
 
   it("keeps the identity rules before the owner's instructions", () => {
     const prompt = systemPrompt(400, "Talk like a pirate.");
-    expect(prompt.indexOf("never say you are")).toBeLessThan(prompt.indexOf("Talk like a pirate."));
+    expect(prompt.indexOf("say plainly that you are an AI assistant")).toBeLessThan(
+      prompt.indexOf("Talk like a pirate."),
+    );
   });
 
   it("adds the owner's instructions after the rules", () => {
