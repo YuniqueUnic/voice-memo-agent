@@ -1,6 +1,6 @@
 {
   "name": "voice-memo-agent",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "An iMessage agent that answers every text or voice message with a voice message.",
   "license": "MIT",
